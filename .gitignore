@@ -1,0 +1,18 @@
+# Збірка прошивки (готові .hex/.bin лежать у репозиторії свідомо)
+*.elf
+*.map
+*.lst
+*.o
+*.d
+# KiCad: тимчасові та резервні файли
+*.kicad_prl
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+# Python
+__pycache__/
+*.pyc
+# ОС
+.DS_Store
+Thumbs.db
