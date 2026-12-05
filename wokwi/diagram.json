@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Svetlyachok prototype",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 140, "left": -120, "attrs": { "color": "yellow", "key": " " } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -90, "left": 40, "rotate": 90, "attrs": { "value": "470" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -90, "left": 90, "rotate": 90, "attrs": { "value": "470" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": -90, "left": 140, "rotate": 90, "attrs": { "value": "470" } },
+    { "type": "wokwi-led", "id": "led1", "top": -190, "left": 35, "attrs": { "color": "yellow", "label": "LED1" } },
+    { "type": "wokwi-led", "id": "led2", "top": -190, "left": 85, "attrs": { "color": "yellow", "label": "LED2" } },
+    { "type": "wokwi-led", "id": "led3", "top": -190, "left": 135, "attrs": { "color": "yellow", "label": "LED3" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -150, "left": 230, "attrs": { "volume": "0.3" } }
+  ],
+  "connections": [
+    [ "btn1:1.r", "nano:2", "green", [] ],
+    [ "btn1:2.r", "nano:GND.2", "black", [] ],
+    [ "nano:3", "r1:2", "orange", [] ],
+    [ "r1:1", "led1:A", "orange", [] ],
+    [ "led1:C", "nano:GND.1", "black", [] ],
+    [ "nano:5", "r2:2", "orange", [] ],
+    [ "r2:1", "led2:A", "orange", [] ],
+    [ "led2:C", "nano:GND.1", "black", [] ],
+    [ "nano:6", "r3:2", "orange", [] ],
+    [ "r3:1", "led3:A", "orange", [] ],
+    [ "led3:C", "nano:GND.1", "black", [] ],
+    [ "nano:9", "bz1:2", "red", [] ],
+    [ "bz1:1", "nano:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
