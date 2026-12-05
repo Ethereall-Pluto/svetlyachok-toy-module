@@ -54,6 +54,12 @@ def add_text(board, text, x, y, layer, size=0.8):
     board.Add(t)
 
 
+MODEL_FIX = {
+    'Buzzer_Murata_PKMCS0909E.wrl': 'Buzzer_Murata_PKMCS0909E4000-R1.wrl',
+    'Package_SO.3dshapes/SOP-8_3.9x4.9mm_P1.27mm.wrl': 'Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl',
+}
+
+
 def main(out_path, uuids_path):
     syms = json.load(open(uuids_path))['symbols']
     board = pcbnew.BOARD()
@@ -72,6 +78,9 @@ def main(out_path, uuids_path):
     for ref, (lib_id, value, fp_id, lcsc, _xy, _rot, pinmap) in PARTS.items():
         lib, name = fp_id.split(':')
         fp = pcbnew.FootprintLoad(f'{FPDIR}/{lib}.pretty', name)
+        for model in fp.Models():  # some library footprints point at 3D models that KiCad 7 doesn't ship
+            for old, new in MODEL_FIX.items():
+                model.m_Filename = model.m_Filename.replace(old, new)
         fp.SetReference(ref)
         fp.SetValue(value)
         fp.SetFPIDAsString(fp_id)
